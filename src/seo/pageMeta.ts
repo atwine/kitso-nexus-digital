@@ -1,10 +1,14 @@
 // Single source of page titles/descriptions. Read by the <SEO> component at
-// runtime and by the build (vite.config.ts) to write one HTML file per page,
-// so crawlers and link previews see the right tags without running JS.
-// Keep imports relative: vite.config.ts can't resolve the "@/" alias.
+// runtime and by the build (src/entry-server.tsx, scripts/prerender.mjs) to
+// write one HTML file per page, so crawlers and link previews see the right
+// tags without running JS. The server functions (netlify/lib) read SITE_URL.
+// Keep imports relative: netlify/lib can't resolve the "@/" alias.
 
 export const SITE_URL = "https://www.kitsonexus.com";
 export const OG_IMAGE = `${SITE_URL}/logo.jpeg`;
+
+// The title of 404.html, the page sent for any address that isn't a page.
+export const NOT_FOUND_TITLE = "Page not found | Kitso Nexus Advisory";
 
 export interface PageMeta {
   title: string;

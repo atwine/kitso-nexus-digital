@@ -1,0 +1,32 @@
+# Runs the site's tests and its full build on every push and pull request, so a
+# failure shows on the pull request before anything reaches main. It only
+# reports: merging is blocked on a red run only if main's branch protection
+# requires this check. The build step also saves every page's HTML
+# (scripts/prerender.mjs), so a page that can't be saved fails here instead of
+# on Netlify.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22" # the same as Netlify (netlify.toml)
+          cache: npm
+      - name: Install the exact versions in package-lock.json
+        run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Build, including every saved page
+        run: npm run build

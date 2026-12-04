@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ContactForm from "./ContactForm";
 import { BOOKING_URL, CONSULTATION_MINUTES, EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact";
 import { officeStatus } from "@/lib/officeHours";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 const WAYS = [
   { title: "Book a free consultation", detail: `${CONSULTATION_MINUTES} minutes`, href: BOOKING_URL, external: true },
@@ -16,6 +17,8 @@ const ONE_MINUTE_MS = 60_000;
 // live open or closed signal (Paper page M). The "I need a quote" door jumps here.
 const FrontDesk = () => {
   const [status, setStatus] = useState(() => officeStatus(new Date()));
+  // The page saved at build time can't know the visitor's time, so the line stays empty until the browser has it.
+  const shown = useHydrated() ? status : null;
 
   useEffect(() => {
     const timer = window.setInterval(() => setStatus(officeStatus(new Date())), ONE_MINUTE_MS);
@@ -26,9 +29,13 @@ const FrontDesk = () => {
     <section aria-labelledby="desk-title" className="page-line bg-kn-stone py-10 lg:py-[72px]">
       <div className="mx-auto flex max-w-[1200px] flex-col overflow-hidden rounded-3xl bg-kn-teal lg:flex-row lg:rounded-[32px]">
         <div className="flex flex-col gap-5 px-[22px] pb-6 pt-7 lg:w-[45%] lg:shrink-0 lg:gap-7 lg:px-10 lg:py-[52px] xl:px-12">
-          <p className={`flex items-start gap-2.5 text-sm font-semibold leading-5 lg:text-[15px] ${status.open ? "text-kn-lime" : "text-white/85"}`}>
-            <span aria-hidden="true" className={`mt-[5px] size-2.5 shrink-0 rounded-full ${status.open ? "bg-kn-lime" : "bg-white/50"}`} />
-            {status.text}
+          <p className={`flex min-h-5 items-start gap-2.5 text-sm font-semibold leading-5 lg:text-[15px] ${shown?.open ? "text-kn-lime" : "text-white/85"}`}>
+            {shown && (
+              <>
+                <span aria-hidden="true" className={`mt-[5px] size-2.5 shrink-0 rounded-full ${shown.open ? "bg-kn-lime" : "bg-white/50"}`} />
+                {shown.text}
+              </>
+            )}
           </p>
           <h2 id="desk-title" className="text-[34px] font-bold leading-[38px] tracking-[-0.045em] text-white lg:text-[52px] lg:leading-[56px]">
             The front desk is yours.
