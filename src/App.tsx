@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -26,7 +26,7 @@ const queryClient = new QueryClient();
 // floating WhatsApp button or "Before you go" popup (owner's choice, 4 Nov).
 const FOCUSED_PATHS = new Set(["/fit", "/fit/report"]);
 
-const Site = () => {
+export const Site = () => {
   const { pathname } = useLocation();
   const focused = FOCUSED_PATHS.has(pathname.toLowerCase().replace(/\/+$/, "") || "/");
 
@@ -76,14 +76,20 @@ const Site = () => {
   );
 };
 
-const App = () => (
+// Everything but the router. The browser wraps the site in BrowserRouter (App,
+// below); the build wraps it in StaticRouter to save each page (entry-server.tsx).
+export const Providers = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <BrowserRouter>
-        <Site />
-      </BrowserRouter>
-    </TooltipProvider>
+    <TooltipProvider>{children}</TooltipProvider>
   </QueryClientProvider>
+);
+
+const App = () => (
+  <Providers>
+    <BrowserRouter>
+      <Site />
+    </BrowserRouter>
+  </Providers>
 );
 
 export default App;

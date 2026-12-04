@@ -1,1 +1,7 @@
-/*    /index.html    200
+# Each page has its own saved HTML file (scripts/prerender.mjs), which Netlify
+# serves at its address: /services from services.html, and so on. Any other
+# address gets 404.html with a real "not found" status, so search engines don't
+# mistake made-up addresses for copies of the home page.
+#
+# The fit check report is the one page drawn only in the browser, from the empty shell.
+/fit/report    /shell.html    200

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import SEO from "@/components/SEO";
+import { useHydrated } from "@/hooks/use-hydrated";
 import StartScreen from "@/components/fit/StartScreen";
 import QuestionScreen, { type Draft } from "@/components/fit/QuestionScreen";
 import ResultScreen from "@/components/fit/ResultScreen";
@@ -60,6 +61,7 @@ const isComplete = (screen: Screen, draft: Draft) =>
 const FitCheckPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const hydrated = useHydrated();
   const [restored] = useState(() => loadProgress());
   const [draft, setDraft] = useState<Draft>(restored?.draft ?? {});
   // Where they came from: the address if it says, otherwise what was saved on an earlier visit.
@@ -132,7 +134,11 @@ const FitCheckPage = () => {
   let screen: JSX.Element;
   // Once finished, Back stays here: the answers and details are gone, so nothing can be sent twice.
   const doneOffers = finished ?? (step.name === "done" ? step : null);
-  if (doneOffers) {
+  if (!hydrated) {
+    // The page saved at build time is the plain start. The browser picks that up first,
+    // then moves straight to this visitor's own screen. Nothing is counted for it.
+    screen = <StartScreen onStart={start} />;
+  } else if (doneOffers) {
     screen = (
       <DoneScreen
         firstName={finished?.firstName}
