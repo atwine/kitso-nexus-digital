@@ -48,11 +48,11 @@ Netlify's build command, publish folder and Node version are set in `netlify.tom
 
 Routes are in `src/App.tsx`: `/`, `/services`, `/about`, `/contact`, `/privacy` and `/fit`. The fit check at `/fit` loads on demand and hides the menu, footer, floating WhatsApp button and "Before you go" pop-up. Its screens are in `src/components/fit/`. Answers and the `?from=` label (for example `?from=flyer` on a QR code) are saved in the visitor's browser, so a reload or a return visit can continue. Names, emails and numbers are never saved there.
 
-Each page's title, description and (optionally) its own share picture live in `src/seo/pageMeta.ts`; `/fit` uses `public/og/fit-check.jpg`. The build writes one HTML file per page (`index.html`, `services.html`, `about.html`, `contact.html`) with that page's tags, so search engines and link previews see the right text without running JavaScript. When you add a page, add it to `pageMeta.ts` and `public/sitemap.xml`; a test checks the two match.
+Each page's title, description and (optionally) its own share picture live in `src/seo/pageMeta.ts`; `/fit` uses `public/og/fit-check.jpg`. `npm run build` saves every page ahead of time: after the normal build, `src/entry-server.tsx` draws each page without a browser and `scripts/prerender.mjs` writes one HTML file per page (`index.html`, `services.html`, `about.html`, `contact.html`, `privacy.html`, `fit.html`) with that page's tags and all its words and links. Search engines, AI tools and link previews read them without running JavaScript, and the browser picks the saved page up instead of drawing it again. Anything that depends on the visitor or the time (the office open or closed line, fit check progress, the cookie banner) waits for the browser, through `src/hooks/use-hydrated.ts`. When you add a page, add it to `pageMeta.ts` and `public/sitemap.xml`; a test checks the two match.
 
 ## Deployment
 
-Hosted on Netlify. `public/_redirects` sends unknown paths to `index.html` so client-side routing works.
+Hosted on Netlify. Netlify serves each page from its saved file (`/services` from `services.html`). Any address that isn't a page gets `404.html` with a real "not found" status. The fit check report at `/fit/report` is the one page drawn only in the browser: `public/_redirects` sends it to `shell.html`, an empty page search engines are told to leave out. `.github/workflows/tests.yml` runs the tests and the full build on every push and pull request.
 
 Brand colours are CSS variables in `src/index.css`; `.lovable/plan.md` explains how the old class names (`navy`, `teal`, `blue`) map to the current palette.
 

@@ -1,7 +1,9 @@
-# Runs the site's tests and its full build on every push and pull request, so
-# nothing reaches main while either is failing. The build step also saves every
-# page's HTML (scripts/prerender.mjs), so a page that can't be saved fails here
-# instead of on Netlify.
+# Runs the site's tests and its full build on every push and pull request, so a
+# failure shows on the pull request before anything reaches main. It only
+# reports: merging is blocked on a red run only if main's branch protection
+# requires this check. The build step also saves every page's HTML
+# (scripts/prerender.mjs), so a page that can't be saved fails here instead of
+# on Netlify.
 name: tests
 
 on:

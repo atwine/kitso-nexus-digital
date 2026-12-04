@@ -1,4 +1,4 @@
-import { PAGE_META, PagePath, pageImage, pageUrl } from "./pageMeta";
+import { NOT_FOUND_TITLE, PAGE_META, PagePath, pageImage, pageUrl } from "./pageMeta";
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -6,7 +6,7 @@ const escapeHtml = (s: string) =>
 // Throws if a tag is missing, so a change to index.html fails the build
 // instead of silently shipping pages with the home page's tags.
 const swap = (html: string, pattern: RegExp, value: string) => {
-  if (!pattern.test(html)) throw new Error(`renderPageHtml: index.html has no tag matching ${pattern}`);
+  if (!pattern.test(html)) throw new Error(`Saving pages: index.html has no tag matching ${pattern}`);
   // Function replacer, so "$" in copy is never read as a replacement pattern.
   return html.replace(pattern, (_, open: string, close: string) => open + value + close);
 };
@@ -42,7 +42,7 @@ export const renderPageHtml = (template: string, path: PagePath): string => {
 // The head for 404.html, which the host sends with a "not found" status for any
 // address that isn't a page.
 export const renderNotFoundHtml = (template: string): string =>
-  swap(swap(template, TITLE, "Page not found | Kitso Nexus Advisory"), ROBOTS, "noindex");
+  swap(swap(template, TITLE, escapeHtml(NOT_FOUND_TITLE)), ROBOTS, "noindex");
 
 // The empty shell the fit check report is drawn in. It has no words of its own,
 // so search engines are told to leave it out.
