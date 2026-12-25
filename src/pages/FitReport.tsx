@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router";
 import { BackToSite, FitShell, ScreenTitle } from "@/components/fit/parts";
 import { primaryButton } from "@/components/fit/shared";
 import { BOOKING_URL, CONSULTATION_MINUTES, EMAIL, PHONE_DISPLAY, WHATSAPP_COMMUNITY_URL, WHATSAPP_URL } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 import { calculateFitCheck, type Severity } from "@/lib/fitCheck/calculate";
 import { countStep } from "@/lib/fitCheck/count";
 import type { FitCheckAnswers } from "@/lib/fitCheck/questions";
@@ -167,7 +168,8 @@ const LinkNotWorking = () => (
       <Link to="/fit" className={`${primaryButton} mt-3.5 bg-kn-lime text-base text-kn-night hover:bg-kn-lime/90`}>
         Take the check again
       </Link>
-      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${primaryButton} border-[1.5px] border-white/35 text-base font-semibold text-white hover:bg-white/10`}>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${primaryButton} border-[1.5px] border-white/35 text-base font-semibold text-white hover:bg-white/10 gap-2.5`}>
+        <WhatsAppLogo className="size-5 shrink-0 text-kn-whatsapp" />
         Ask us on WhatsApp
       </a>
       <BackToSite tone="teal" className="pt-3" />
@@ -183,7 +185,8 @@ const CouldNotOpen = () => (
       <button type="button" onClick={() => window.location.reload()} className={`${primaryButton} mt-3.5 bg-kn-lime text-base text-kn-night hover:bg-kn-lime/90`}>
         Try again
       </button>
-      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${primaryButton} border-[1.5px] border-white/35 text-base font-semibold text-white hover:bg-white/10`}>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${primaryButton} border-[1.5px] border-white/35 text-base font-semibold text-white hover:bg-white/10 gap-2.5`}>
+        <WhatsAppLogo className="size-5 shrink-0 text-kn-whatsapp" />
         Ask us on WhatsApp
       </a>
     </div>

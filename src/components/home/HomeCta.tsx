@@ -1,4 +1,5 @@
 import { BOOKING_URL, WHATSAPP_URL } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 
 // "Let's have a proper conversation." The owner dropped "Tea optional." on 4 Nov.
 const HomeCta = () => (
@@ -21,8 +22,9 @@ const HomeCta = () => (
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border-2 border-white px-7 py-[15px] text-[17px] font-semibold leading-[22px] text-white transition-colors hover:bg-white/10"
+          className="inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-white px-7 py-[15px] text-[17px] font-semibold leading-[22px] text-white transition-colors hover:bg-white/10"
         >
+          <WhatsAppLogo className="size-5 shrink-0 text-kn-whatsapp" />
           Chat on WhatsApp
         </a>
       </div>

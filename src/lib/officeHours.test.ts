@@ -25,4 +25,31 @@ describe("officeStatus", () => {
     expect(at("2026-11-07T10:00:00Z").text).toContain("on Monday");
     expect(at("2026-11-08T10:00:00Z").text).toContain("on Monday");
   });
+
+  it("is closed all day on a public holiday", () => {
+    // Christmas Day 2026 is a Friday, and so is New Year's Day 2027.
+    expect(at("2026-12-25T09:42:00Z")).toEqual({ open: false, text: "We're closed now. We open on Monday at 8:00 in Gaborone" });
+    expect(at("2027-01-01T04:00:00Z").text).toContain("on Monday");
+    // Botswana Day and the day after, a Thursday and a Friday.
+    expect(at("2027-09-30T10:00:00Z").open).toBe(false);
+    expect(at("2027-10-01T10:00:00Z").open).toBe(false);
+  });
+
+  it("skips holidays when it says when it next opens", () => {
+    // The evening before a one-day holiday midweek.
+    expect(at("2027-06-30T16:00:00Z").text).toContain("on Friday");
+    // On that holiday, the next day is a normal one.
+    expect(at("2027-07-01T10:00:00Z").text).toContain("tomorrow");
+    // The evening before Good Friday: Easter Monday is closed too.
+    expect(at("2027-03-25T16:00:00Z").text).toContain("on Tuesday");
+    // The weekend before the two President's Day holidays.
+    expect(at("2027-07-17T10:00:00Z").text).toContain("on Wednesday");
+    // Boxing Day 2027 is a Sunday, so the Monday after is a holiday.
+    expect(at("2027-12-26T10:00:00Z").text).toContain("on Tuesday");
+  });
+
+  it("uses Gaborone's date for a holiday, not the visitor's", () => {
+    // 22:30 UTC on 30 June is already 1 July in Gaborone.
+    expect(at("2027-06-30T22:30:00Z").text).toContain("tomorrow");
+  });
 });

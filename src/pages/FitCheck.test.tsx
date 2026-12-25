@@ -711,7 +711,7 @@ describe("the site around the fit check", () => {
     await renderAppAt("/privacy");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Services" }).length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: /chat on whatsapp/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /chat on whatsapp/i }).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "Fit check" })).toHaveAttribute("href", "/fit");
   });
 });

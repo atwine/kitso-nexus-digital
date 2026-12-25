@@ -1,5 +1,6 @@
-import { CalendarDays, Mail, MessageCircle } from "lucide-react";
+import { CalendarDays, Mail } from "lucide-react";
 import { BOOKING_URL, CONSULTATION_MINUTES, EMAIL, PHONE_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 import { OFFICE_HOURS } from "@/lib/officeHours";
 
 const WAYS = [
@@ -11,7 +12,7 @@ const WAYS = [
     Icon: CalendarDays,
     iconColours: "bg-kn-teal text-kn-lime",
   },
-  { title: "Chat on WhatsApp", detail: PHONE_DISPLAY, href: WHATSAPP_URL, external: true, Icon: MessageCircle, iconColours: "bg-kn-whatsapp text-kn-whatsapp-ink" },
+  { title: "Chat on WhatsApp", detail: PHONE_DISPLAY, href: WHATSAPP_URL, external: true, Icon: WhatsAppLogo, iconColours: "bg-kn-whatsapp text-kn-whatsapp-ink" },
   { title: "Send an email", detail: EMAIL, href: `mailto:${EMAIL}`, external: false, Icon: Mail, iconColours: "bg-kn-card text-kn-teal" },
 ];
 
@@ -47,7 +48,7 @@ const MeetFredrick = () => (
                 className="group flex items-center gap-3.5 rounded-lg py-4 outline-offset-2 outline-kn-teal focus-visible:outline-2 lg:gap-[18px] lg:py-[18px]"
               >
                 <span className={`flex size-11 shrink-0 items-center justify-center rounded-full ${iconColours}`}>
-                  <Icon size={20} aria-hidden="true" />
+                  <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="text-lg font-semibold leading-[23px] tracking-[-0.02em] text-kn-night underline-offset-4 group-hover:underline lg:text-[19px] lg:leading-6">{title}</span>

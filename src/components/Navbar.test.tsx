@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import Navbar from "./Navbar";
 import { buttonVariants } from "@/components/ui/button";
+import { WHATSAPP_URL } from "@/lib/contact";
 
 const renderNav = () =>
   render(
@@ -25,13 +26,27 @@ describe("header brand", () => {
     expect(screen.getByRole("navigation", { name: "Main" })).toHaveClass("page-line");
   });
 
-  it("shrinks Menu and Close to icons below 360px but keeps their names", () => {
+  it("shrinks Menu and Close to icons on narrow phones but keeps their names", () => {
     renderNav();
     const menuButton = screen.getByRole("button", { name: "Menu" });
-    expect(within(menuButton).getByText("Menu")).toHaveClass("max-[360px]:sr-only");
+    expect(within(menuButton).getByText("Menu")).toHaveClass("max-[410px]:sr-only");
     fireEvent.click(menuButton);
     const closeButton = screen.getByRole("button", { name: "Close" });
     expect(within(closeButton).getByText("Close")).toHaveClass("max-[360px]:sr-only");
+  });
+});
+
+describe("WhatsApp in the header", () => {
+  it("comes right after Contact on laptops and sits beside Menu on phones", () => {
+    renderNav();
+    const nav = screen.getByRole("navigation", { name: "Main" });
+    const items = within(within(nav).getByRole("list")).getAllByRole("link");
+    expect(items.map((item) => item.getAttribute("href")).slice(-2)).toEqual(["/contact", WHATSAPP_URL]);
+
+    const links = within(nav).getAllByRole("link", { name: "Chat on WhatsApp" });
+    expect(links).toHaveLength(2);
+    links.forEach((link) => expect(link).toHaveAttribute("href", WHATSAPP_URL));
+    expect(links[1].nextElementSibling).toBe(screen.getByRole("button", { name: "Menu" }));
   });
 });
 

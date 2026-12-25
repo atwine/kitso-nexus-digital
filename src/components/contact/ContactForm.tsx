@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { INDUSTRIES } from "@/data/industries";
 import { EMAIL, WHATSAPP_URL } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 import { CONTACT_LIMITS, ContactFields, contactFieldProblem, sendContactMessage, toContactMessage } from "@/lib/contactMessage";
 
 const EMPTY: ContactFields = { name: "", email: "", company: "", industry: "", phone: "", message: "", website: "" };
@@ -255,6 +256,7 @@ const ContactForm = () => {
             rel="noopener noreferrer"
             className={buttonVariants({ variant: "whatsapp", className: roundButton })}
           >
+            <WhatsAppLogo />
             WhatsApp us
           </a>
           <a href={`mailto:${EMAIL}`} className={buttonVariants({ variant: "outlineDark", className: `${roundButton} py-3.5` })}>
