@@ -2,6 +2,7 @@
 // short line; the Services page (Sprint 4) adds its longer text.
 
 export interface Service {
+  /** Also the section on the Services page that Home's card opens: /services#<id>. */
   id: string;
   title: string;
   short: string;

@@ -1,6 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
+import ServiceCards from "@/components/home/ServiceCards";
+import { SERVICES } from "@/data/services";
 import ServicesPage from "./Services";
 
 const renderPage = () =>
@@ -19,6 +21,20 @@ describe("Services page", () => {
       const id = a.getAttribute("href")!.slice(1);
       expect(container.querySelector(`#${id}`), `section #${id}`).not.toBeNull();
     }
+  });
+
+  it("has the section that each of Home's six service cards opens", () => {
+    const home = render(
+      <MemoryRouter>
+        <ServiceCards />
+      </MemoryRouter>,
+    );
+    const cards = within(home.getByRole("list")).getAllByRole("link");
+    expect(cards.map((a) => a.getAttribute("href"))).toEqual(SERVICES.map((s) => `/services#${s.id}`));
+    home.unmount();
+
+    const { container } = renderPage();
+    for (const { id } of SERVICES) expect(container.querySelectorAll(`#${id}`), `section #${id}`).toHaveLength(1);
   });
 
   it("sends the two enquiry buttons to WhatsApp with a ready-written message", () => {

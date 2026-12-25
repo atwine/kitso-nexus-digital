@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 // "Built on belief. Driven by knowledge." (Paper page H, "Story").
 const Story = () => (
   <section className="page-line py-14 lg:py-[120px]">
@@ -17,6 +19,13 @@ const Story = () => (
         <p>
           Based in Gaborone, we build long-term partnerships, not one-off projects. When you work with us, you get a team that stays well beyond
           go-live.
+        </p>
+        <p>
+          See our{" "}
+          <Link to="/services" className="font-semibold text-kn-teal underline underline-offset-4">
+            ERP, custom software and training services
+          </Link>
+          .
         </p>
       </div>
     </div>
