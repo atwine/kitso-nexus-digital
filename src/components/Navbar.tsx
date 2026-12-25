@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import KNLogo from "./KNLogo";
+import WhatsAppLogo from "./WhatsAppLogo";
 import { buttonVariants } from "@/components/ui/button";
 import { useModalDialog } from "@/hooks/use-modal-dialog";
 import { BOOKING_URL, EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact";
@@ -16,12 +17,12 @@ const NAV_LINKS = [
 // The full menu shows from this width up; below it, the phone menu.
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
-// The phone header's Menu and Close pills. On phones under 360px wide each one
-// becomes a round icon so the full name stays on one line (owner's pick); the
-// word is then hidden from view but still read out by screen readers.
+// The phone header's Menu and Close pills. On narrow phones each one becomes a
+// round icon so the full name stays on one line (owner's pick); the word is then
+// hidden from view but still read out by screen readers. Menu does so sooner,
+// up to 410px, because it shares its line with the WhatsApp logo.
 const phoneMenuButton =
-  "flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium leading-[18px] text-white max-[360px]:size-10 max-[360px]:p-0";
-const wordHiddenOnTinyPhones = "max-[360px]:sr-only";
+  "flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium leading-[18px] text-white";
 
 // The full name everywhere; the tagline only on laptops, where it fits at a
 // readable size (Paper page K, "Header with tagline": laptop lockup, phone option B).
@@ -37,6 +38,21 @@ const Brand = () => (
       </span>
     </span>
   </Link>
+);
+
+// The header's one-tap way to WhatsApp, beside Contact on laptops and beside Menu
+// on phones. The floating corner button (WhatsAppButton) follows the visitor down the page.
+const WhatsAppLink = ({ className }: { className: string }) => (
+  <a
+    href={WHATSAPP_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp"
+    className={`flex shrink-0 items-center justify-center rounded-full text-kn-whatsapp transition-colors hover:bg-white/[0.14] ${className}`}
+  >
+    <WhatsAppLogo className="size-5" />
+  </a>
 );
 
 // Sits on top of each page's teal hero, so the hero's background shows behind it.
@@ -82,6 +98,9 @@ const Navbar = () => {
               </Link>
             </li>
           ))}
+          <li>
+            <WhatsAppLink className="h-full w-11" />
+          </li>
         </ul>
 
         <a
@@ -93,16 +112,20 @@ const Navbar = () => {
           Book a consultation
         </a>
 
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-expanded={open}
-          aria-controls="site-menu"
-          className={`${phoneMenuButton} bg-white/[0.08] lg:hidden`}
-        >
-          <Menu size={18} aria-hidden="true" />
-          <span className={wordHiddenOnTinyPhones}>Menu</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+          {/* No room on the very smallest phones; the open menu has its own WhatsApp button. */}
+          <WhatsAppLink className="size-10 bg-white/[0.08] max-[350px]:hidden" />
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            className={`${phoneMenuButton} bg-white/[0.08] max-[410px]:size-10 max-[410px]:p-0`}
+          >
+            <Menu size={18} aria-hidden="true" />
+            <span className="max-[410px]:sr-only">Menu</span>
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -119,10 +142,10 @@ const Navbar = () => {
             <button
               type="button"
               onClick={close}
-              className={`${phoneMenuButton} bg-white/[0.14]`}
+              className={`${phoneMenuButton} bg-white/[0.14] max-[360px]:size-10 max-[360px]:p-0`}
             >
               <X size={18} aria-hidden="true" />
-              <span className={wordHiddenOnTinyPhones}>Close</span>
+              <span className="max-[360px]:sr-only">Close</span>
             </button>
           </div>
 
@@ -149,7 +172,7 @@ const Navbar = () => {
               Book a free consultation
             </a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "whatsapp", size: "lg" })}>
-              <MessageCircle aria-hidden="true" />
+              <WhatsAppLogo />
               Chat on WhatsApp
             </a>
             <p className="pt-3 text-center text-sm leading-5 text-white/60">

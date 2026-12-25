@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { Link } from "react-router";
 import { useModalDialog } from "@/hooks/use-modal-dialog";
 import { BOOKING_URL, WHATSAPP_URL } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 import { consent, isAsking } from "@/lib/consent";
 
 const IDLE_TIMEOUT_MS = 30_000; // 30 seconds of inactivity
@@ -99,8 +100,8 @@ const ExitIntentPopup = () => {
         </Link>
         <div className="flex gap-2.5">
           {[
-            { href: BOOKING_URL, label: "Book a call" },
-            { href: WHATSAPP_URL, label: "WhatsApp us" },
+            { href: BOOKING_URL, label: "Book a call", icon: null },
+            { href: WHATSAPP_URL, label: "WhatsApp us", icon: <WhatsAppLogo className="size-[18px] shrink-0 text-kn-whatsapp" /> },
           ].map((b) => (
             <a
               key={b.label}
@@ -108,8 +109,9 @@ const ExitIntentPopup = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={close}
-              className="flex h-[46px] flex-1 items-center justify-center rounded-full border-[1.5px] border-white/35 text-[15px] font-semibold leading-[18px] text-white transition-colors hover:bg-white/10"
+              className="flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full border-[1.5px] border-white/35 text-[15px] font-semibold leading-[18px] text-white transition-colors hover:bg-white/10"
             >
+              {b.icon}
               {b.label}
             </a>
           ))}

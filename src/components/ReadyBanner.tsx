@@ -1,4 +1,5 @@
 import { BOOKING_URL, WHATSAPP_URL } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 
 // "Ready when you are.": the closing banner on Services and About (Paper page H;
 // phone version on page K).
@@ -22,8 +23,9 @@ const ReadyBanner = () => (
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-kn-whatsapp px-7 py-4 text-base font-semibold leading-5 text-kn-whatsapp-ink transition-colors hover:bg-kn-whatsapp/90"
+          className="inline-flex items-center justify-center gap-2.5 rounded-full bg-kn-whatsapp px-7 py-4 text-base font-semibold leading-5 text-kn-whatsapp-ink transition-colors hover:bg-kn-whatsapp/90"
         >
+          <WhatsAppLogo className="size-5 shrink-0" />
           Chat on WhatsApp
         </a>
       </div>

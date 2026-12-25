@@ -1,4 +1,5 @@
 import { whatsappWith } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 
 // "03 · Training & academy" with the AI Bootcamp card (Paper page H; phone on
 // page K). The owner confirmed the six modules on 4 Nov 2026.
@@ -47,8 +48,9 @@ const Academy = () => (
           href={whatsappWith("Hi Kitso, I'd like to join the next AI Bootcamp cohort.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-white px-6 py-3.5 text-center text-[15px] font-semibold leading-[18px] text-kn-night transition-colors hover:bg-kn-stone lg:self-start"
+          className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-center text-[15px] font-semibold leading-[18px] text-kn-night transition-colors hover:bg-kn-stone lg:self-start"
         >
+          <WhatsAppLogo className="size-[18px] shrink-0" />
           Join the next cohort
         </a>
       </div>

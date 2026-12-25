@@ -1,4 +1,5 @@
 import { whatsappWith } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 
 // "01 · ERP": the four rows of ERP service cards (Paper page H, "Features";
 // phone version on page K, where every card puts its picture on top).
@@ -113,8 +114,9 @@ const ErpServices = () => (
             href={whatsappWith("Hi Kitso, I'd like to know about your support retainers.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-kn-lime px-[22px] py-3.5 text-center text-[15px] font-semibold leading-[18px] text-kn-night transition-colors hover:bg-kn-lime/90 lg:self-start"
+            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-kn-lime px-[22px] py-3.5 text-center text-[15px] font-semibold leading-[18px] text-kn-night transition-colors hover:bg-kn-lime/90 lg:self-start"
           >
+            <WhatsAppLogo className="size-[18px] shrink-0" />
             Ask about retainers
           </a>
         </div>

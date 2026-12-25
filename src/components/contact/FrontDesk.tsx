@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import ContactForm from "./ContactForm";
 import { BOOKING_URL, CONSULTATION_MINUTES, EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 import { officeStatus } from "@/lib/officeHours";
 import { useHydrated } from "@/hooks/use-hydrated";
 
 const WAYS = [
   { title: "Book a free consultation", detail: `${CONSULTATION_MINUTES} minutes`, href: BOOKING_URL, external: true },
-  { title: "WhatsApp", detail: PHONE_DISPLAY, href: WHATSAPP_URL, external: true },
+  { title: "WhatsApp", detail: PHONE_DISPLAY, href: WHATSAPP_URL, external: true, whatsApp: true },
   { title: "Call us", detail: PHONE_DISPLAY, href: PHONE_TEL, external: false },
   { title: "Email", detail: EMAIL, href: `mailto:${EMAIL}`, external: false },
 ];
@@ -41,14 +42,17 @@ const FrontDesk = () => {
             The front desk is yours.
           </h2>
           <ul className="flex flex-col border-b border-white/20">
-            {WAYS.map(({ title, detail, href, external }) => (
+            {WAYS.map(({ title, detail, href, external, whatsApp }) => (
               <li key={title} className="border-t border-white/20">
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="group flex flex-col gap-0.5 rounded-lg py-3.5 outline-offset-2 outline-white focus-visible:outline-2 xl:flex-row xl:items-baseline xl:justify-between xl:gap-4 xl:py-5"
                 >
-                  <span className="text-[19px] font-semibold leading-6 tracking-[-0.02em] text-white underline-offset-4 group-hover:underline lg:text-[22px] lg:leading-7">{title}</span>
+                  <span className="text-[19px] font-semibold leading-6 tracking-[-0.02em] text-white underline-offset-4 group-hover:underline lg:text-[22px] lg:leading-7">
+                    {whatsApp && <WhatsAppLogo className="mr-2.5 inline-block size-5 align-[-3px] text-kn-whatsapp" />}
+                    {title}
+                  </span>
                   <span className="text-sm leading-5 text-white/85 lg:text-[15px]">{detail}</span>
                 </a>
               </li>

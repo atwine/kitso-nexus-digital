@@ -1,4 +1,5 @@
 import { BOOKING_URL, CONSULTATION_MINUTES, WHATSAPP_URL } from "@/lib/contact";
+import WhatsAppLogo from "@/components/WhatsAppLogo";
 
 const DOORS = [
   {
@@ -6,6 +7,7 @@ const DOORS = [
     detail: "Something quick about Odoo, or about what we do. WhatsApp is fastest.",
     action: "Chat on WhatsApp",
     href: WHATSAPP_URL,
+    whatsApp: true,
     picture: "/images/clay/support-retainers.webp",
   },
   {
@@ -54,7 +56,10 @@ const Doors = () => (
                   {door.title}
                 </span>
                 <span className={`flex-1 text-[15px] leading-[23px] ${door.highlighted ? "text-white/85" : "text-kn-body"}`}>{door.detail}</span>
-                <span className={`pt-1.5 text-[15px] font-semibold leading-5 lg:pt-2 ${door.highlighted ? "text-kn-lime" : "text-kn-teal"}`}>{door.action}</span>
+                <span className={`flex items-center gap-2 pt-1.5 text-[15px] font-semibold leading-5 lg:pt-2 ${door.highlighted ? "text-kn-lime" : "text-kn-teal"}`}>
+                  {door.whatsApp && <WhatsAppLogo className="size-5 shrink-0 text-kn-whatsapp" />}
+                  {door.action}
+                </span>
               </span>
             </a>
           </li>
