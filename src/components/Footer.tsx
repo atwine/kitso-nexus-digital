@@ -8,23 +8,23 @@ import WhatsAppLogo from "@/components/WhatsAppLogo";
 const link = "underline-offset-4 hover:underline";
 const dot = <span aria-hidden="true">&nbsp;·&nbsp;</span>;
 
-// The Home & Contact footer from Paper page H; stacked on anything narrower than a full laptop (page K).
+// The Home & Contact footer from Paper page H; stacked on anything under 1366px wide (page K).
 // "Cookie settings" appears only once something on the site needs consent.
 const Footer = () => {
   const { needed } = useConsent();
 
   return (
     <footer className="bg-kn-teal text-white">
-      <div className="page-line flex flex-col gap-3.5 border-t border-[#FFFFEB33] pb-8 pt-7 text-[15px] leading-[22px] xl:text-sm 2xl:text-[15px] xl:flex-row xl:items-center xl:justify-between xl:gap-8 xl:py-7 xl:leading-[18px]">
+      <div className="page-line flex flex-col gap-3.5 border-t border-[#FFFFEB33] pb-8 pt-7 text-[15px] leading-[22px] min-[1366px]:flex-row min-[1366px]:items-center min-[1366px]:justify-between min-[1366px]:gap-8 min-[1366px]:py-7 min-[1366px]:leading-[18px]">
         <p className="text-lg font-semibold leading-[22px]">Kitso Nexus Advisory</p>
 
-        <p className="flex flex-col gap-1.5 xl:flex-row xl:gap-0">
+        <p className="flex flex-col gap-1.5 min-[1366px]:flex-row min-[1366px]:gap-0">
           <span>Gaborone, Botswana</span>
-          <span className="hidden xl:inline" aria-hidden="true">&nbsp;·&nbsp;</span>
+          <span className="hidden min-[1366px]:inline" aria-hidden="true">&nbsp;·&nbsp;</span>
           <a href={`mailto:${EMAIL}`} className={link}>{EMAIL}</a>
-          <span className="hidden xl:inline" aria-hidden="true">&nbsp;·&nbsp;</span>
+          <span className="hidden min-[1366px]:inline" aria-hidden="true">&nbsp;·&nbsp;</span>
           <a href={PHONE_TEL} className={link}>{PHONE_DISPLAY}</a>
-          <span className="hidden xl:inline" aria-hidden="true">&nbsp;·&nbsp;</span>
+          <span className="hidden min-[1366px]:inline" aria-hidden="true">&nbsp;·&nbsp;</span>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
             <WhatsAppLogo className="size-4 shrink-0 text-kn-whatsapp" />
             WhatsApp
