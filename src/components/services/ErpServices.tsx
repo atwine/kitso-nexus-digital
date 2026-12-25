@@ -6,6 +6,7 @@ import WhatsAppLogo from "@/components/WhatsAppLogo";
 const picture = (name: string) => `/images/clay/${name}.webp`;
 
 interface Wide {
+  id: string;
   chip: string;
   title: string;
   body: string;
@@ -16,6 +17,7 @@ interface Wide {
 
 const WIDE: Wide[] = [
   {
+    id: "implementation",
     chip: "01 · Implementation",
     title: "ERP Implementation",
     body: "The full lifecycle, from needs assessment and module selection through configuration and user setup to go-live and stabilisation, tailored to your workflows.",
@@ -23,6 +25,7 @@ const WIDE: Wide[] = [
     image: picture("erp-implementation"),
   },
   {
+    id: "customisation",
     chip: "02 · Customisation",
     title: "Customisation & Studio Work",
     body: "Custom fields, reports, automated actions, computed fields, PDF templates and dashboards that match how your business actually operates.",
@@ -33,9 +36,9 @@ const WIDE: Wide[] = [
 ];
 
 const SMALL = [
-  { title: "Training & User Support", body: "Role-based training, manuals, Q&A sessions and video walkthroughs.", image: picture("training-support") },
-  { title: "Process Consulting", body: "Process maps, gap analysis, workflow design and requirements.", image: picture("process-consulting") },
-  { title: "Data Migration", body: "Audit, clean, map, import, validate, with rollback planning.", image: picture("data-migration") },
+  { id: "training", title: "Training & User Support", body: "Role-based training, manuals, Q&A sessions and video walkthroughs.", image: picture("training-support") },
+  { id: "consulting", title: "Process Consulting", body: "Process maps, gap analysis, workflow design and requirements.", image: picture("process-consulting") },
+  { id: "migration", title: "Data Migration", body: "Audit, clean, map, import, validate, with rollback planning.", image: picture("data-migration") },
 ];
 
 const Chip = ({ children, lime = false }: { children: string; lime?: boolean }) => (
@@ -70,8 +73,9 @@ const ErpServices = () => (
 
       {WIDE.map((s) => (
         <article
-          key={s.title}
-          className={`flex flex-col overflow-hidden rounded-3xl bg-kn-stone lg:items-center lg:gap-12 lg:p-6 ${s.pictureRight ? "lg:flex-row-reverse" : "lg:flex-row"}`}
+          key={s.id}
+          id={s.id}
+          className={`scroll-mt-4 flex flex-col overflow-hidden rounded-3xl bg-kn-stone lg:items-center lg:gap-12 lg:p-6 ${s.pictureRight ? "lg:flex-row-reverse" : "lg:flex-row"}`}
         >
           <CardPicture src={s.image} wide />
           <div className={`flex flex-1 flex-col gap-3 p-5 lg:gap-3.5 lg:p-0 ${s.pictureRight ? "lg:pl-4" : ""}`}>
@@ -92,7 +96,7 @@ const ErpServices = () => (
 
       <div className="flex flex-col gap-3 lg:flex-row lg:gap-6">
         {SMALL.map((s) => (
-          <article key={s.title} className="flex flex-1 flex-col overflow-hidden rounded-3xl bg-kn-stone">
+          <article key={s.id} id={s.id} className="flex scroll-mt-4 flex-1 flex-col overflow-hidden rounded-3xl bg-kn-stone">
             <CardPicture src={s.image} />
             <div className="flex flex-col gap-2 p-5 lg:gap-2.5 lg:p-6">
               <h3 className="text-[22px] leading-7 lg:text-2xl lg:leading-[30px]">{s.title}</h3>
@@ -102,7 +106,7 @@ const ErpServices = () => (
         ))}
       </div>
 
-      <article className="flex flex-col overflow-hidden rounded-3xl bg-kn-teal lg:flex-row lg:items-center lg:gap-12 lg:p-6">
+      <article id="retainers" className="flex scroll-mt-4 flex-col overflow-hidden rounded-3xl bg-kn-teal lg:flex-row lg:items-center lg:gap-12 lg:p-6">
         <CardPicture src={picture("support-retainers")} wide />
         <div className="flex flex-1 flex-col gap-3 p-5 lg:gap-3.5 lg:p-0">
           <Chip lime>06 · After go-live</Chip>
